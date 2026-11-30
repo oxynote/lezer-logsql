@@ -2958,6 +2958,7 @@
 {"query":"foo x:contains_any(bar | union (baz) | keep x) | count() if (a:contains_any(b | keep a)) z","source":"lib/logstorage/parser_test.go","valid":true},
 {"query":"foo x:contains_all(bar | keep x)","source":"lib/logstorage/parser_test.go","valid":true},
 {"query":"foo x:contains_all(bar | union (baz) | keep x) | count() if (a:contains_all(b | keep a)) z","source":"lib/logstorage/parser_test.go","valid":true},
+{"query":"foo:in(bar | keep foo)","source":"lib/logstorage/parser_test.go","valid":true},
 {"query":"foo bar:baz","source":"lib/logstorage/parser_test.go","valid":true},
 {"query":"* | extract 'abc<de>fg' | filter de:='qwer'","source":"lib/logstorage/parser_test.go","valid":true},
 {"query":"foo | union (bar) | stats count()","source":"lib/logstorage/parser_test.go","valid":true},
