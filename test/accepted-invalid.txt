@@ -67,6 +67,8 @@
 	cannot parse "sample" pipe: cannot parse sample from "-1": cannot parse negative value "-1" as unsigned integer
 "* | sample 0"
 	cannot parse "sample" pipe: unexpected sample=0; it must be bigger than 0
+"* | sort by (x) offset 10000000000000000000 limit 10000000000000000000"
+	cannot parse "sort" pipe: offset (10000000000000000000) + limit (10000000000000000000) cannot exceed 18446744073709551615
 "* | sort by (x) partition by (y)"
 	cannot parse "sort" pipe: missing 'limit' for 'partition by'
 "* | split as x"
@@ -251,5 +253,7 @@
 	cannot parse minLen at len_range(): cannot parse "1.2" as unsigned integer: strconv.ParseUint: parsing "1.2": invalid syntax
 "len_range(foo, bar)"
 	cannot parse minLen at len_range(): cannot parse "foo" as unsigned integer: strconv.ParseUint: parsing "foo": invalid syntax
+"range[\"-\", 1]"
+	cannot parse minValue in range(): cannot parse "-" as float64
 "re(`ab(`)"
 	invalid regexp "_msg":"ab(": error parsing regexp: missing closing ): `ab(`
